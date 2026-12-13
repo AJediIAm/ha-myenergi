@@ -96,9 +96,30 @@ Test guidelines:
   them as `description_placeholders`. Update other languages only when you can
   translate reliably; otherwise leave the English key out of them.
 - `services.yaml` must pass Hassfest: entity targets only, no device filters.
-- Follow the [Integration Quality Scale](https://developers.home-assistant.io/docs/core/integration-quality-scale/)
-  and the [developer docs](https://developers.home-assistant.io/). Check the
-  current docs when unsure: HA changes often.
+- Follow the [Integration Quality Scale](https://contributors.home-assistant.io/core/quality-scale/)
+  and the [contributor docs](https://contributors.home-assistant.io/core/). Check the
+  current docs when unsure: HA changes often. The site index for agents is at
+  <https://contributors.home-assistant.io/llms.txt>.
+
+## AI skills and policy
+
+- Use the skills in `.claude/skills/` (see its `README.md`). For any change to
+  integration code or tests, load `ha-integration-knowledge` first. It is Home
+  Assistant core's own reference, copied unchanged.
+- Those skills are written for HA core. Where they differ from this
+  repository, this file wins:
+  - Tests here look up entities with `get_entity_id`, because entity names
+    still use the legacy naming. Core allows hard-coded entity_ids.
+  - This integration has a user-set scan interval and config-flow error keys
+    (`auth`, `connection`) that predate core's rules (no polling option;
+    `invalid_auth`, `cannot_connect`, `unknown`). Don't change them without a
+    migration and the maintainer's decision, as users depend on them.
+- Follow the Home Assistant [AI policy](https://contributors.home-assistant.io/start/ai-policy/)
+  and [AI tools guide](https://contributors.home-assistant.io/start/ai-tools/):
+  a person reviews every change and every post before it goes out, and must be
+  able to explain it. Before committing, read your own diff and remove
+  unrequested changes, narrating comments and code you can't explain.
+- `AGENTS.md` links to this file so other AI tools read the same rules.
 
 ## pymyenergi (the API library)
 

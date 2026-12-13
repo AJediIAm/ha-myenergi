@@ -5,7 +5,8 @@ description: Investigate and fix a GitHub issue in ha-myenergi test-first. Use w
 
 # Fix an issue, test first
 
-Follow CLAUDE.md throughout. Steps:
+Follow CLAUDE.md throughout, and use the `ha-integration-knowledge` skill as the
+reference for Home Assistant patterns. Steps:
 
 ## 1. Understand
 - Read the issue and all comments: `gh api repos/CJNE/ha-myenergi/issues/<n>` and
@@ -33,6 +34,8 @@ Otherwise wait for the maintainer's choice.
 - Smallest change that makes the test pass. No unrelated refactors.
 - Run the full suite: `pytest tests/` (coverage gate must pass).
 - `ruff check --fix custom_components/myenergi tests && ruff format custom_components/myenergi tests`.
+- Read your own diff. Remove extra defensive checks, comments that narrate the
+  obvious, and anything the issue didn't ask for.
 
 ## 5. Ship
 - Branch, commit, open a PR: title in plain English, body with

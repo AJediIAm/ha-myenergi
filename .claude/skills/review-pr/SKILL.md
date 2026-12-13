@@ -17,6 +17,10 @@ and plain-spoken.
   `pytest tests/` and `ruff check custom_components/myenergi tests`.
 
 ## 2. Check
+- Run the `ha-review` skill on the PR branch with `main` as the base. It
+  covers code quality, bugs, tests and Home Assistant patterns. If the PR
+  claims a quality scale rule, check it with `ha-quality-scale-verify`.
+- Then check the points below, which matter most for this repository:
 - **Does it fix the issue?** Is the root cause addressed, not a symptom?
 - **Tests:** is there a test that fails without the change and passes with it?
   Verify by reverting the non-test part locally.
@@ -32,3 +36,5 @@ Start with a verdict: **merge**, **merge after small fixes**, or **needs work**.
 Then: what it changes for users, test evidence, risks, and the specific
 changes needed (if any). Offer to make the fixes on a follow-up branch.
 Draft any GitHub review comment, but post it only with the maintainer's approval.
+The Home Assistant [AI policy](https://contributors.home-assistant.io/start/ai-policy/)
+requires a person to review anything an AI tool posts.
